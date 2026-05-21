@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  datos_paises.xml
+  Fichero XML local que simula la respuesta de una API de países.
+-->
+<paises>
+  <pais>
+    <nombre>España</nombre>
+    <capital>Madrid</capital>
+    <poblacion>47350000</poblacion>
+    <continente>Europa</continente>
+    <moneda>Euro (EUR)</moneda>
+    <idioma>Español</idioma>
+  </pais>
+  <pais>
+    <nombre>Francia</nombre>
+    <capital>París</capital>
+    <poblacion>67390000</poblacion>
+    <continente>Europa</continente>
+    <moneda>Euro (EUR)</moneda>
+    <idioma>Francés</idioma>
+  </pais>
+  <pais>
+    <nombre>Alemania</nombre>
+    <capital>Berlín</capital>
+    <poblacion>83200000</poblacion>
+    <continente>Europa</continente>
+    <moneda>Euro (EUR)</moneda>
+    <idioma>Alemán</idioma>
+  </pais>
+  <pais>
+    <nombre>Italia</nombre>
+    <capital>Roma</capital>
+    <poblacion>60360000</poblacion>
+    <continente>Europa</continente>
+    <moneda>Euro (EUR)</moneda>
+    <idioma>Italiano</idioma>
+  </pais>
+  <pais>
+    <nombre>Portugal</nombre>
+    <capital>Lisboa</capital>
+    <poblacion>10290000</poblacion>
+    <continente>Europa</continente>
+    <moneda>Euro (EUR)</moneda>
+    <idioma>Portugués</idioma>
+  </pais>
+  <pais>
+    <nombre>México</nombre>
+    <capital>Ciudad de México</capital>
+    <poblacion>126200000</poblacion>
+    <continente>América</continente>
+    <moneda>Peso mexicano (MXN)</moneda>
+    <idioma>Español</idioma>
+  </pais>
+  <pais>
+    <nombre>Argentina</nombre>
+    <capital>Buenos Aires</capital>
+    <poblacion>45380000</poblacion>
+    <continente>América</continente>
+    <moneda>Peso argentino (ARS)</moneda>
+    <idioma>Español</idioma>
+  </pais>
+  <pais>
+    <nombre>Japón</nombre>
+    <capital>Tokio</capital>
+    <poblacion>125700000</poblacion>
+    <continente>Asia</continente>
+    <moneda>Yen (JPY)</moneda>
+    <idioma>Japonés</idioma>
+  </pais>
+</paises>

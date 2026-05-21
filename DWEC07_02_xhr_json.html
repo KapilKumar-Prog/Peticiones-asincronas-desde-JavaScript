@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DWEC07_02 - XHR JSON</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f4f6f9;
+    }
+    h1 {
+      color: #7a3e00;
+    }
+    button {
+      background: #7a3e00;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      cursor: pointer;
+      border-radius: 6px;
+      margin-bottom: 15px;
+    }
+    button:hover {
+      background: #5c2f00;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background: #f6dfc8;
+    }
+    #mensaje {
+      margin: 10px 0;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>DWEC07 - XMLHttpRequest con JSON</h1>
+  <p>Esta página carga datos JSON desde la API pública <strong>JSONPlaceholder</strong>.</p>
+
+  <button onclick="cargarUsuariosJSON()">Cargar usuarios en JSON</button>
+
+  <div id="mensaje"></div>
+  <div id="resultado"></div>
+
+  <script>
+    function cargarUsuariosJSON() {
+      const xhr = new XMLHttpRequest();
+      const mensaje = document.getElementById("mensaje");
+      const resultado = document.getElementById("resultado");
+
+      mensaje.textContent = "Cargando datos JSON...";
+      resultado.innerHTML = "";
+
+      xhr.onreadystatechange = function() {
+        if (xhr.readyState === 4) {
+          if (xhr.status === 200) {
+            const usuarios = JSON.parse(xhr.responseText);
+
+            let tabla = `
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nombre</th>
+                    <th>Usuario</th>
+                    <th>Email</th>
+                    <th>Teléfono</th>
+                    <th>Web</th>
+                    <th>Empresa</th>
+                  </tr>
+                </thead>
+                <tbody>
+            `;
+
+            usuarios.forEach(usuario => {
+              tabla += `
+                <tr>
+                  <td>${usuario.name}</td>
+                  <td>${usuario.username}</td>
+                  <td>${usuario.email}</td>
+                  <td>${usuario.phone}</td>
+                  <td>${usuario.website}</td>
+                  <td>${usuario.company.name}</td>
+                </tr>
+              `;
+            });
+
+            tabla += "</tbody></table>";
+            resultado.innerHTML = tabla;
+            mensaje.textContent = "Datos JSON cargados correctamente.";
+          } else {
+            mensaje.textContent = "Error al cargar los datos JSON.";
+          }
+        }
+      };
+
+      xhr.open("GET", "https://jsonplaceholder.typicode.com/users", true);
+      xhr.send();
+    }
+  </script>
+</body>
+</html>

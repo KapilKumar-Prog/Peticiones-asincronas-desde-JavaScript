@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DWEC07_01 - XHR XML</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f4f6f9;
+    }
+    h1 {
+      color: #1f4e79;
+    }
+    button {
+      background: #1f4e79;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      cursor: pointer;
+      border-radius: 6px;
+      margin-bottom: 15px;
+    }
+    button:hover {
+      background: #163a59;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background: #d9e8f5;
+    }
+    #mensaje {
+      margin: 10px 0;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>DWEC07 - XMLHttpRequest con XML</h1>
+  <p>Esta página carga datos desde el fichero local <strong>datos_paises.xml</strong> usando AJAX y XMLHttpRequest.</p>
+
+  <button onclick="cargarPaisesXML()">Cargar países en XML</button>
+
+  <div id="mensaje"></div>
+  <div id="resultado"></div>
+
+  <script>
+    function cargarPaisesXML() {
+      const xhr = new XMLHttpRequest();
+      const mensaje = document.getElementById("mensaje");
+      const resultado = document.getElementById("resultado");
+
+      mensaje.textContent = "Cargando datos XML...";
+      resultado.innerHTML = "";
+
+      xhr.onreadystatechange = function() {
+        if (xhr.readyState === 4) {
+          if (xhr.status === 200) {
+            const xml = xhr.responseXML;
+            const paises = xml.getElementsByTagName("pais");
+
+            let tabla = `
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nombre</th>
+                    <th>Capital</th>
+                    <th>Población</th>
+                    <th>Continente</th>
+                    <th>Moneda</th>
+                    <th>Idioma</th>
+                  </tr>
+                </thead>
+                <tbody>
+            `;
+
+            for (let i = 0; i < paises.length; i++) {
+              const nombre = paises[i].getElementsByTagName("nombre")[0].textContent;
+              const capital = paises[i].getElementsByTagName("capital")[0].textContent;
+              const poblacion = paises[i].getElementsByTagName("poblacion")[0].textContent;
+              const continente = paises[i].getElementsByTagName("continente")[0].textContent;
+              const moneda = paises[i].getElementsByTagName("moneda")[0].textContent;
+              const idioma = paises[i].getElementsByTagName("idioma")[0].textContent;
+
+              tabla += `
+                <tr>
+                  <td>${nombre}</td>
+                  <td>${capital}</td>
+                  <td>${poblacion}</td>
+                  <td>${continente}</td>
+                  <td>${moneda}</td>
+                  <td>${idioma}</td>
+                </tr>
+              `;
+            }
+
+            tabla += "</tbody></table>";
+            resultado.innerHTML = tabla;
+            mensaje.textContent = "Datos XML cargados correctamente.";
+          } else {
+            mensaje.textContent = "Error al cargar el fichero XML.";
+          }
+        }
+      };
+
+      xhr.open("GET", "datos_paises.xml", true);
+      xhr.send();
+    }
+  </script>
+</body>
+</html>

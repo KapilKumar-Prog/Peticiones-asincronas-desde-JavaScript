@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DWEC07_04 - jQuery JSON</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f4f6f9;
+    }
+    h1 {
+      color: #5a2b8c;
+    }
+    button {
+      background: #5a2b8c;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      cursor: pointer;
+      border-radius: 6px;
+      margin-bottom: 15px;
+      margin-right: 10px;
+    }
+    button:hover {
+      background: #45216b;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      margin-top: 10px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background: #eadcf8;
+    }
+    #mensaje {
+      margin: 10px 0;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>DWEC07 - jQuery con JSON</h1>
+  <p>Esta página carga datos JSON usando <strong>jQuery</strong>. Se muestran tres métodos: <code>$.ajax()</code>, <code>$.get()</code> y <code>$.getJSON()</code>.</p>
+
+  <button id="btnAjax">Cargar con $.ajax()</button>
+  <button id="btnGet">Cargar con $.get()</button>
+  <button id="btnGetJSON">Cargar con $.getJSON()</button>
+
+  <div id="mensaje"></div>
+  <div id="resultado"></div>
+
+  <script>
+    function mostrarUsuarios(usuarios, metodo) {
+      let tabla = `
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Usuario</th>
+              <th>Email</th>
+              <th>Teléfono</th>
+              <th>Web</th>
+              <th>Empresa</th>
+            </tr>
+          </thead>
+          <tbody>
+      `;
+
+      usuarios.forEach(usuario => {
+        tabla += `
+          <tr>
+            <td>${usuario.name}</td>
+            <td>${usuario.username}</td>
+            <td>${usuario.email}</td>
+            <td>${usuario.phone}</td>
+            <td>${usuario.website}</td>
+            <td>${usuario.company.name}</td>
+          </tr>
+        `;
+      });
+
+      tabla += "</tbody></table>";
+      $("#resultado").html(tabla);
+      $("#mensaje").text("Datos JSON cargados correctamente con " + metodo + ".");
+    }
+
+    $(document).ready(function() {
+      $("#btnAjax").click(function() {
+        $("#mensaje").text("Cargando datos JSON con $.ajax()...");
+        $("#resultado").html("");
+
+        $.ajax({
+          url: "https://jsonplaceholder.typicode.com/users",
+          type: "GET",
+          dataType: "json",
+          success: function(datos) {
+            mostrarUsuarios(datos, "$.ajax()");
+          },
+          error: function() {
+            $("#mensaje").text("Error al cargar los datos con $.ajax().");
+          }
+        });
+      });
+
+      $("#btnGet").click(function() {
+        $("#mensaje").text("Cargando datos JSON con $.get()...");
+        $("#resultado").html("");
+
+        $.get("https://jsonplaceholder.typicode.com/users", function(datos) {
+          mostrarUsuarios(datos, "$.get()");
+        }).fail(function() {
+          $("#mensaje").text("Error al cargar los datos con $.get().");
+        });
+      });
+
+      $("#btnGetJSON").click(function() {
+        $("#mensaje").text("Cargando datos JSON con $.getJSON()...");
+        $("#resultado").html("");
+
+        $.getJSON("https://jsonplaceholder.typicode.com/users", function(datos) {
+          mostrarUsuarios(datos, "$.getJSON()");
+        }).fail(function() {
+          $("#mensaje").text("Error al cargar los datos con $.getJSON().");
+        });
+      });
+    });
+  </script>
+</body>
+</html>

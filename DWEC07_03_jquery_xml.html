@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DWEC07_03 - jQuery XML</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f4f6f9;
+    }
+    h1 {
+      color: #0b6b3a;
+    }
+    button {
+      background: #0b6b3a;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      cursor: pointer;
+      border-radius: 6px;
+      margin-bottom: 15px;
+    }
+    button:hover {
+      background: #084f2b;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background: #d7f0e3;
+    }
+    #mensaje {
+      margin: 10px 0;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>DWEC07 - jQuery con XML</h1>
+  <p>Esta página carga datos XML usando <strong>jQuery</strong> y AJAX.</p>
+
+  <button id="btnCargarXML">Cargar países en XML</button>
+
+  <div id="mensaje"></div>
+  <div id="resultado"></div>
+
+  <script>
+    $(document).ready(function() {
+      $("#btnCargarXML").click(function() {
+        $("#mensaje").text("Cargando datos XML...");
+        $("#resultado").html("");
+
+        $.ajax({
+          url: "datos_paises.xml",
+          type: "GET",
+          dataType: "xml",
+          success: function(xml) {
+            let tabla = `
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nombre</th>
+                    <th>Capital</th>
+                    <th>Población</th>
+                    <th>Continente</th>
+                    <th>Moneda</th>
+                    <th>Idioma</th>
+                  </tr>
+                </thead>
+                <tbody>
+            `;
+
+            $(xml).find("pais").each(function() {
+              const nombre = $(this).find("nombre").text();
+              const capital = $(this).find("capital").text();
+              const poblacion = $(this).find("poblacion").text();
+              const continente = $(this).find("continente").text();
+              const moneda = $(this).find("moneda").text();
+              const idioma = $(this).find("idioma").text();
+
+              tabla += `
+                <tr>
+                  <td>${nombre}</td>
+                  <td>${capital}</td>
+                  <td>${poblacion}</td>
+                  <td>${continente}</td>
+                  <td>${moneda}</td>
+                  <td>${idioma}</td>
+                </tr>
+              `;
+            });
+
+            tabla += "</tbody></table>";
+            $("#resultado").html(tabla);
+            $("#mensaje").text("Datos XML cargados correctamente con jQuery.");
+          },
+          error: function() {
+            $("#mensaje").text("Error al cargar el fichero XML.");
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
